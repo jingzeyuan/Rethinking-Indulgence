@@ -352,6 +352,7 @@ US_multi$CI <- 3    # US dataset identifier (CI = 3)
 
 # Combine all datasets into one data frame for multi-group CFA analysis
 Full_data <- rbind(CN_multi, Ind_multi, US_multi)
+Full_data_structural <- as.data.frame(Full_data)  # Retain IBB items for Phase 4
 Full_data <- as.data.frame(Full_data)[,c(1:6,15)]  
 
 cat("Multi-group dataset completed. Total sample size:", nrow(Full_data), "\n")
@@ -562,7 +563,7 @@ structural_model_Original <- '
 # Fit original structural model
 fit_original <- sem(
   model = structural_model_Original,  
-  data = Full_data,  
+  data = Full_data_structural,  
   group = "CI",                      # Multi-group analysis
   estimator = "MLR",                 # Robust estimation
   std.lv = TRUE,                     # Standardize latent variables
@@ -593,7 +594,7 @@ structural_model_Refined <- '
 # Fit refined structural model
 fit_refined <- sem(
   model = structural_model_Refined,  
-  data = Full_data,  
+  data = Full_data_structural,  
   group = "CI",                      # Multi-group analysis
   estimator = "MLR",                 # Robust estimation
   std.lv = TRUE,                     # Standardize latent variables
